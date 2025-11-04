@@ -1,0 +1,129 @@
+/* General form styles */
+.form-card {
+  max-width: 600px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: 600;
+  color: #00695c;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.mandatory {
+  color: #d32f2f;
+  margin-left: 4px;
+}
+
+/* Inputs and selects */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.8px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s ease;
+  font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #00796b;
+}
+
+/* Textarea height */
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Rating balls container */
+.rating-balls {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Each rating ball */
+.ball-rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #cfd8dc;
+  /* Light gray */
+  color: #37474f;
+  /* Darker text */
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s, color 0.3s, transform 0.15s;
+  border: 2px solid transparent;
+}
+
+.ball-rating:hover {
+  background-color: #00796b;
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.ball-rating.selected {
+  background-color: #004d40;
+  color: #fff;
+  border-color: #00796b;
+  transform: scale(1.15);
+}
+
+/* Submit button styles */
+.submit-button {
+  display: inline-block;
+  background-color: #00796b;
+  color: white;
+  font-size: 16px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+  margin-top: 15px;
+  align-self: flex-start;
+  user-select: none;
+}
+
+.submit-button:hover {
+  background-color: #004d40;
+  transform: scale(1.05);
+}
+
+/* Error message */
+.error-message {
+  color: #d32f2f;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Fix rating group layout */
+.rating-group label {
+  margin-bottom: 6px;
+}

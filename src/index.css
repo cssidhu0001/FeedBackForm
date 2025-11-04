@@ -1,0 +1,368 @@
+/* General resets and fonts */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #fafafa;
+    color: #004d40;
+}
+
+.main-container {
+    max-width: 900px;
+    margin: 20px auto 40px auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Animated background balls */
+.animated-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.ball {
+    width: 60px;
+    height: 60px;
+    background-color: #00796b;
+    border-radius: 50%;
+    position: absolute;
+    animation: floatUp 15s linear infinite;
+    opacity: 0.15;
+}
+
+.ball:nth-child(1) {
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.ball:nth-child(2) {
+    left: 50%;
+    animation-delay: 5s;
+}
+
+.ball:nth-child(3) {
+    left: 85%;
+    animation-delay: 10s;
+}
+
+@keyframes floatUp {
+    0% {
+        bottom: -60px;
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+
+    100% {
+        bottom: 100vh;
+        opacity: 0;
+    }
+}
+
+/* Header styling */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    /* margin-bottom: 25px; */
+    flex-wrap: wrap;
+}
+
+.logo-section {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    flex: 1 1 100px;
+}
+
+.logo.large {
+    max-height: 70px;
+    width: auto;
+}
+
+.header-center {
+    flex: 3 1 100px;
+    text-align: center;
+    color: #004d40;
+}
+
+.header-center h1 {
+    margin: 0 0 8px 0;
+    font-weight: 700;
+}
+
+.header-center h3 {
+    margin: 0;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.datetime-box {
+    flex: 150px;
+    text-align: right;
+    color: #00796b;
+    font-weight: 600;
+}
+
+/* Progress bar */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    /* margin-bottom: 30px; */
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #00796b;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+/* Form styling */
+.form-card {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Form groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Label styling */
+.form-group label {
+    font-weight: 600;
+    color: #00796b;
+    margin-bottom: 5px;
+}
+
+/* Mandatory star */
+.mandatory {
+    color: #d32f2f;
+    margin-left: 4px;
+    font-weight: 700;
+}
+
+/* Inputs and select */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    padding: 10px 14px;
+    font-size: 1rem;
+    border: 1.5px solid #b0b0b0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.25s ease;
+    font-family: inherit;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #00796b;
+    box-shadow: 0 0 6px rgba(0, 121, 107, 0.5);
+}
+
+/* Textarea */
+textarea {
+    resize: vertical;
+    min-height: 90px;
+    font-family: inherit;
+}
+
+/* Rating section */
+h3 {
+    color: #004d40;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* Rating groups */
+.rating-group {
+    margin-bottom: 18px;
+}
+
+/* Make rating label block to push balls to next line */
+.rating-group label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Rating balls container */
+.rating-balls {
+    display: flex;
+    gap: 12px;
+}
+
+/* Rating balls styling */
+.ball-rating {
+    width: 32px;
+    height: 32px;
+    background-color: #bdbdbd;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+    line-height: 32px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+}
+
+.ball-rating:hover {
+    background-color: #004d40;
+}
+
+.ball-rating.selected {
+    background-color: #00796b;
+    border-color: #004d40;
+}
+
+/* Error message */
+.error-message {
+    color: #d32f2f;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* Submit button */
+.submit-button {
+    background-color: #00796b;
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+    align-self: flex-start;
+    user-select: none;
+}
+
+.submit-button:hover {
+    background-color: #004d40;
+}
+
+/* Loading screen */
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    color: #00796b;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.spinner {
+    border: 6px solid #e0e0e0;
+    border-top: 6px solid #00796b;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 18px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Thank you screen */
+.thankyou-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 90vh;
+    text-align: center;
+    color: #00796b;
+}
+
+.thankyou-content span {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.thankyou-content h1 {
+    font-size: 2.8rem;
+    margin: 0 0 10px 0;
+}
+
+.thankyou-content p {
+    font-size: 1.2rem;
+    margin: 0 0 20px 0;
+    max-width: 500px;
+}
+
+.contact-info p {
+    font-size: 1rem;
+    margin: 10px 0;
+}
+
+.contact-info b {
+    color: #004d40;
+}
+
+.contact-info a {
+    color: #00796b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .datetime-box {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .logo-section {
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+}
